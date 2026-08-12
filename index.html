@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saisudha Gogulamudi — Cloud Support Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0b12;
+    --panel:#11131c;
+    --border:#232636;
+    --text:#e9ebf3;
+    --dim:#8890a4;
+    --blue:#5b7cf6;
+    --blue-light:#9db4ff;
+    --cyan:#6fd6e8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 40px;}
+
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:24px 40px;
+    border-bottom:1px solid var(--border);
+  }
+  .brand{font-weight:700;font-size:17px;}
+  .navlinks{display:flex;gap:34px;font-size:15px;color:#c7cbe0;}
+  .navlinks a:hover{color:var(--blue-light);}
+  .nav-cta{
+    background:var(--blue);color:#fff;font-weight:600;
+    padding:9px 20px;border-radius:8px;font-size:14px;
+  }
+  .nav-cta:hover{background:#4d6ce0;}
+
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:70px 0 90px;
+  }
+  .hero-wave{
+    position:absolute;top:20%;right:-10%;width:70%;height:60%;
+    background:linear-gradient(120deg,var(--blue) 0%,#7d97ff 100%);
+    filter:blur(2px);
+    clip-path:path('M0,120 C150,20 300,220 500,100 C650,10 800,150 1000,60 L1000,260 L0,260 Z');
+    opacity:0.9;
+    z-index:0;
+  }
+  .hero-inner{position:relative;z-index:1;}
+  .id-row{display:flex;align-items:center;gap:16px;margin-bottom:36px;}
+  .avatar{
+    width:56px;height:56px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:18px;color:#fff;
+    flex-shrink:0;
+  }
+  .id-name{font-weight:700;font-size:19px;}
+  .id-role{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--dim);margin-top:2px;}
+  .id-icons{display:flex;gap:10px;margin-left:8px;}
+  .id-icons a{
+    width:34px;height:34px;border:1px solid var(--border);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--dim);
+  }
+  .id-icons a:hover{border-color:var(--blue-light);color:var(--blue-light);}
+
+  .headline{
+    font-size:clamp(32px,4.8vw,50px);
+    font-weight:800;
+    max-width:780px;
+    line-height:1.15;
+    letter-spacing:-0.5px;
+  }
+  .headline .accent{color:var(--blue-light);}
+  .sub{
+    max-width:560px;
+    color:#c3c7db;
+    font-size:16px;
+    margin-top:22px;
+    line-height:1.75;
+  }
+  .hero-btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .btn{
+    font-size:14px;font-weight:600;
+    padding:12px 22px;border-radius:8px;
+    transition:transform .15s, opacity .15s;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn.primary{background:var(--blue-light);color:#0a0b12;}
+  .btn.ghost{border:1px solid var(--border);color:var(--text);}
+  .btn.ghost:hover{border-color:var(--blue-light);}
+
+  .section{padding:80px 0;border-top:1px solid var(--border);}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    color:var(--cyan);letter-spacing:1px;
+    display:flex;align-items:center;gap:8px;margin-bottom:14px;
+  }
+  .eyebrow::before{content:'●';font-size:8px;}
+  .section-title{font-size:30px;font-weight:800;margin-bottom:40px;}
+
+  .project{
+    background:linear-gradient(135deg,#1a2350,#0e1330);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:32px;
+    margin-bottom:20px;
+    display:flex;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .project-main{flex:1;min-width:260px;}
+  .project-title{font-size:20px;font-weight:700;margin-bottom:12px;}
+  .project-desc{color:#c3c7db;font-size:15px;line-height:1.7;margin-bottom:18px;max-width:640px;}
+  .tags{display:flex;gap:10px;flex-wrap:wrap;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    border:1px solid rgba(157,180,255,0.35);
+    color:var(--blue-light);
+    padding:5px 12px;border-radius:20px;
+  }
+  .project-side{
+    display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;
+    min-width:80px;
+  }
+  .status{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--cyan);
+    display:flex;align-items:center;gap:6px;
+  }
+  .status::before{content:'●';font-size:8px;}
+  .repo-link{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--blue-light);}
+  .repo-link:hover{text-decoration:underline;}
+
+  .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;}
+  .skill-col-label{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim);
+    text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;
+  }
+  .skill-item{
+    padding:12px 0;border-bottom:1px solid var(--border);
+    font-size:15px;font-weight:500;
+  }
+
+  .contact-title{font-size:38px;font-weight:800;margin-bottom:14px;}
+  .contact-sub{color:#c3c7db;font-size:16px;margin-bottom:30px;}
+  .contact-btns{display:flex;gap:14px;flex-wrap:wrap;}
+
+  footer{
+    padding:26px 40px;
+    display:flex;justify-content:space-between;align-items:center;
+    border-top:1px solid var(--border);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim);
+  }
+  .status-dot{color:var(--cyan);}
+
+  @media (max-width:760px){
+    nav{padding:18px 20px;}
+    .navlinks{display:none;}
+    .wrap{padding:0 20px;}
+    .skills-grid{grid-template-columns:repeat(2,1fr);}
+    .project{flex-direction:column;}
+    .project-side{flex-direction:row;align-items:center;width:100%;justify-content:space-between;}
+    footer{flex-direction:column;gap:8px;text-align:center;padding:24px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Saisudha Gogulamudi</div>
+  <div class="navlinks">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="nav-cta" href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-wave"></div>
+  <div class="wrap hero-inner">
+    <div class="id-row">
+      <div class="avatar">SG</div>
+      <div>
+        <div class="id-name">Saisudha Gogulamudi</div>
+        <div class="id-role">Cloud Support Engineer</div>
+      </div>
+      <div class="id-icons">
+        <a href="#" target="_blank" title="GitHub">GH</a>
+        <a href="#" target="_blank" title="LinkedIn">in</a>
+      </div>
+    </div>
+
+    <h1 class="headline">I keep cloud infrastructure <span class="accent">running</span>, and I know exactly why when it doesn't.</h1>
+    <p class="sub">I work hands-on with AWS — networking, compute, databases, and identity — troubleshooting issues at the root instead of just the symptom.</p>
+
+    <div class="hero-btns">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn ghost" href="#">Download résumé</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="eyebrow">HANDS-ON AWS WORK</div>
+    <h2 class="section-title">What I've built and configured</h2>
+
+    <div class="project">
+      <div class="project-main">
+        <div class="project-title">AWS VPC Infrastructure</div>
+        <div class="project-desc">Created an AWS VPC with public and private subnets, route tables, an internet gateway, and security groups to understand AWS networking and infrastructure design.</div>
+        <div class="tags">
+          <span class="tag">AWS VPC</span>
+          <span class="tag">Subnets</span>
+          <span class="tag">Route Table</span>
+          <span class="tag">Internet Gateway</span>
+          <span class="tag">Security Groups</span>
+        </div>
+      </div>
+      <div class="project-side">
+        <div class="status">LIVE</div>
+        <a class="repo-link" href="#" target="_blank">Repo →</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-main">
+        <div class="project-title">EC2 Linux Web Server Deployment</div>
+        <div class="project-desc">Launched an AWS EC2 Linux instance, connected via SSH, installed and configured Apache web server, and managed security groups for web access.</div>
+        <div class="tags">
+          <span class="tag">AWS EC2</span>
+          <span class="tag">Linux</span>
+          <span class="tag">Apache</span>
+          <span class="tag">SSH</span>
+          <span class="tag">Security Groups</span>
+        </div>
+      </div>
+      <div class="project-side">
+        <div class="status">LIVE</div>
+        <a class="repo-link" href="#" target="_blank">Repo →</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-main">
+        <div class="project-title">IAM Users &amp; Access Management</div>
+        <div class="project-desc">Created IAM users, groups, and policies to understand AWS identity management and secure access control using the principle of least privilege.</div>
+        <div class="tags">
+          <span class="tag">AWS IAM</span>
+          <span class="tag">Users</span>
+          <span class="tag">Groups</span>
+          <span class="tag">Policies</span>
+        </div>
+      </div>
+      <div class="project-side">
+        <div class="status">LIVE</div>
+        <a class="repo-link" href="#" target="_blank">Repo →</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-main">
+        <div class="project-title">EC2 + RDS Database Deployment</div>
+        <div class="project-desc">Launched an AWS EC2 instance and connected it to an Amazon RDS MySQL database, configuring security groups to control access between the application server and the database.</div>
+        <div class="tags">
+          <span class="tag">AWS EC2</span>
+          <span class="tag">Amazon RDS</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Security Groups</span>
+          <span class="tag">Linux</span>
+        </div>
+      </div>
+      <div class="project-side">
+        <div class="status">LIVE</div>
+        <a class="repo-link" href="#" target="_blank">Repo →</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-main">
+        <div class="project-title">Portfolio Website</div>
+        <div class="project-desc">Designed and developed a personal Cloud Engineer portfolio site to showcase AWS, Linux, networking, and DevOps skills. Hosted using AWS S3 static website hosting.</div>
+        <div class="tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">AWS</span>
+          <span class="tag">S3</span>
+        </div>
+      </div>
+      <div class="project-side">
+        <div class="status">LIVE</div>
+        <a class="repo-link" href="#" target="_blank">Repo →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="eyebrow">TOOLKIT</div>
+    <h2 class="section-title">What I work with</h2>
+
+    <div class="skills-grid">
+      <div>
+        <div class="skill-col-label">Cloud (AWS)</div>
+        <div class="skill-item">EC2</div>
+        <div class="skill-item">S3</div>
+        <div class="skill-item">RDS</div>
+        <div class="skill-item">IAM</div>
+      </div>
+      <div>
+        <div class="skill-col-label">Networking</div>
+        <div class="skill-item">VPC</div>
+        <div class="skill-item">Subnets</div>
+        <div class="skill-item">Route Tables</div>
+        <div class="skill-item">Internet Gateway</div>
+        <div class="skill-item">Security Groups</div>
+      </div>
+      <div>
+        <div class="skill-col-label">Systems</div>
+        <div class="skill-item">Linux</div>
+        <div class="skill-item">SSH</div>
+        <div class="skill-item">Apache</div>
+      </div>
+      <div>
+        <div class="skill-col-label">Web / DB</div>
+        <div class="skill-item">HTML</div>
+        <div class="skill-item">CSS</div>
+        <div class="skill-item">JavaScript</div>
+        <div class="skill-item">MySQL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">GET IN TOUCH</div>
+    <h2 class="contact-title">Let's talk.</h2>
+    <p class="contact-sub">Open to Cloud Support / AWS roles. Fastest way to reach me is email.</p>
+    <div class="contact-btns">
+      <a class="btn primary" href="mailto:saisudhagogulamudi@gmail.com">Email me</a>
+      <a class="btn ghost" href="#" target="_blank">GitHub</a>
+      <a class="btn ghost" href="#" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© <span id="year"></span> Saisudha Gogulamudi</div>
+  <div>status: <span class="status-dot">online</span></div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
